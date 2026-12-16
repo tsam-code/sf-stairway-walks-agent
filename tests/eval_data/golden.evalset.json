@@ -1,0 +1,117 @@
+{
+  "eval_set_id": "sf_stairway_walks_golden_v1",
+  "name": "SF Stairway Walks Golden Evaluation Suite",
+  "description": "Regression tests verifying tool trajectories, safety guidance, and HITL behavior.",
+  "eval_cases": [
+    {
+      "eval_id": "mosaic_steps_discovery",
+      "conversation": [
+        {
+          "invocation_id": "inv-mosaic-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I'm visiting San Francisco and love mosaic tile art. Which stairway walks should I check out?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Check out the 16th Avenue Tiled Steps (163 steps, Golden Gate Heights) and the nearby Hidden Garden Steps (148 steps, Inner Sunset). Both feature handmade ceramic mosaics and are easy to pair via the Muni N-Judah."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_sf_stairway_walks",
+                "args": {
+                  "feature": "mosaic_tile_art"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "telegraph_hill_parrots_and_weather",
+      "conversation": [
+        {
+          "invocation_id": "inv-parrots-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Where can I see wild parrots on a stairway walk, and what is the weather like in summer?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Try the Filbert Street Steps (377 steps) or Greenwich Street Steps (320 steps) on Telegraph Hill. They sit in the sunny bayside microclimate (60-70°F) and are best visited in the morning before crowds arrive."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_sf_stairway_walks",
+                "args": {
+                  "feature": "wild_parrots"
+                }
+              },
+              {
+                "name": "check_neighborhood_weather_advisory",
+                "args": {
+                  "stairway_id": "filbert-street-steps",
+                  "season": "summer"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "accessibility_knee_sensitive",
+      "conversation": [
+        {
+          "invocation_id": "inv-knees-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I have sensitive knees—is the Filbert Street Steps walk safe for me?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Filbert Street Steps has 377 steep steps (31% grade) and is not recommended for sensitive knees. Consider gentler options like Hidden Garden Steps, Vulcan Stairway, or Macondray Lane."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "assess_stairway_accessibility_fit",
+                "args": {
+                  "stairway_id": "filbert-street-steps",
+                  "mobility_profile": "knee_sensitive"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
